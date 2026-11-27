@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hsa"
+version = "1.0.0"
+description = "Multi-objective sensor deployment (cost vs. coverage) with Harmony Search"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "matplotlib>=3.7", "tqdm>=4.65"]
+
+[project.scripts]
+hsa-run = "hsa.run:main"
+hsa-energy = "hsa.energy:main"
+
+[tool.setuptools]
+packages = ["hsa"]
