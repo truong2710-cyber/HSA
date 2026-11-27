@@ -91,22 +91,18 @@ data/                 elevation grids (.asc) and area maps (.pdf)
 
 `data/` holds 25 m resolution elevation grids (`.asc`) for `hanoi`, `sonla`, `thaibinh`, `bacgiang` and `lamdong`. Use `--data aoi1` or `--data aoi2` for flat 2D areas. A 1000 m x 1000 m square is taken from the bottom-left corner of the grid.
 
-## Known issues
-
-These behaviours are preserved from the original code so published results stay reproducible:
-
-- `hsa/dataset.py`: `z(x, y)` derives *both* grid indices from `x` (`y = int(x / 25)`), so terrain heights ignore `y`. The intended lookup is likely `grid[x_idx][y_idx]`.
-- `BeeAlgorithm.run` reports `len(best_bee)` (vector length) rather than the number of used sensors as the "used" count.
-- `HarmonySearch._prob_selection` is tuned to a 50x50 area and loops forever if a sampled position has zero acceptance probability.
-
 ## Citation
 
+If you use this code, please cite:
+
 ```bibtex
-@article{hsa2024,
+@article{vu2024striking,
   title   = {Striking the perfect balance: Multi-objective optimization for minimizing deployment cost and maximizing coverage with Harmony Search},
+  author  = {Vu, Quang Truong and Nguyen, Phuc Tan and Nguyen, Thi Hanh and Huynh, Thi Thanh Binh and Trinh, Van Chien and Gidlund, Mikael},
   journal = {Journal of Network and Computer Applications},
-  year    = {2024}
+  volume  = {232},
+  pages   = {104006},
+  year    = {2024},
+  doi     = {10.1016/j.jnca.2024.104006}
 }
 ```
-
-Please replace the placeholder entry with the final bibliographic details from the publisher.
